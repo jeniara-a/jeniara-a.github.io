@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Business - Previdência Privada: Portabilidade</title>
+<style>
+:root{
+  --bg:#0a1830; --bg2:#0f2347; --panel:#142a52; --panel2:#1a3463;
+  --ink:#f3f6fc; --muted:#9db0d3; --line:#2b4577;
+  --accent:#f5a524; --teal:#2dd4bf; --blue:#5aa2ff; --rose:#ff7a8a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#040b17;overflow:hidden;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  background:var(--bg);box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:50px 72px 56px;
+  background:radial-gradient(1200px 600px at 100% -10%,#173a73 0%,transparent 60%),linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%)}
+.slide.active{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+h1{font-size:64px;line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.15;margin:0 0 22px;font-weight:750;letter-spacing:-.01em}
+.sub{font-size:22px;color:var(--muted);line-height:1.4}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+ul.b{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+ul.b li{position:relative;padding-left:30px;font-size:24px;line-height:1.35}
+ul.b li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--accent)}
+ul.b li b{color:#fff} ul.b li em{color:var(--teal);font-style:normal;font-weight:650}
+ul.b.sm{gap:10px} ul.b.sm li{font-size:21px}
+.src{margin-top:auto;font-size:13px;color:var(--muted);padding-top:10px}
+.foot{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;font-size:12px;color:#6f86b3;letter-spacing:.04em}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .3s}
+.cols{display:grid;gap:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p,.card li{font-size:17px;line-height:1.4;color:#d6e0f3;margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid}
+.t-rule{color:var(--blue);border-color:var(--blue)} .t-agent{color:var(--accent);border-color:var(--accent)}
+.t-human{color:var(--teal);border-color:var(--teal)} .t-data{color:var(--muted);border-color:var(--muted)}
+/* agenda */
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.agenda .card{display:flex;gap:18px;align-items:center;padding:26px}
+.agenda .n{font-size:52px;font-weight:800;color:var(--accent);min-width:56px}
+.agenda .t{font-size:25px;font-weight:650;line-height:1.25}
+/* five components */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.five .card{padding:18px 16px}
+.five .card h3{font-size:19px;color:var(--accent)}
+.five .big{font-size:34px;font-weight:800;color:var(--teal);margin:10px 0 2px}
+.five .card p{font-size:15.5px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.ti{position:relative;padding-top:30px}
+.ti::before{content:"";position:absolute;top:9px;left:-9px;right:-9px;height:3px;background:var(--line)}
+.ti::after{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(245,165,36,.2)}
+.ti.g::after{background:var(--teal);box-shadow:0 0 0 5px rgba(45,212,191,.2)}
+.ti .y{font-size:23px;font-weight:800}
+.ti .h{font-size:17px;font-weight:700;margin:3px 0 4px;color:#fff}
+.ti .d{font-size:14.5px;line-height:1.4;color:#bfcdea}
+.take{margin-top:auto;padding:14px 20px;border-left:4px solid var(--accent);background:rgba(245,165,36,.08);border-radius:0 10px 10px 0;font-size:18px;line-height:1.4}
+/* table */
+table.tbl{width:100%;border-collapse:collapse;font-size:18px}
+.tbl th,.tbl td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tbl td:first-child{font-weight:700;color:#fff;width:21%}
+.tbl th.d,.tbl td.d{color:#cfe0ff} .tbl th.a,.tbl td.a{color:#ffe2b0}
+.tbl th.d{color:var(--blue)} .tbl th.a{color:var(--accent)}
+.s-strong{color:var(--teal);font-weight:700} .s-mid{color:var(--accent);font-weight:700} .s-weak{color:var(--rose);font-weight:700}
+/* flows */
+.lane{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lane:last-of-type{border-bottom:0}
+.lane h3{margin:0 0 4px;font-size:21px} .lane p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.35}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.node{background:var(--panel);border:1.8px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.25;text-align:center;min-width:0;flex:1}
+.node small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.n-rule{border-color:var(--blue)} .n-agent{border-color:var(--accent);background:rgba(245,165,36,.1)}
+.n-human{border-color:var(--teal);background:rgba(45,212,191,.1)} .n-data{border-color:#6f86b3}
+.arr{color:var(--accent);font-size:24px;flex:none}
+.loop{flex:2.6;border:1.8px dashed var(--accent);border-radius:14px;padding:10px;display:flex;gap:6px;align-items:center;position:relative}
+.loop .node{padding:10px 8px;font-size:15px}
+.loop .lbl{position:absolute;top:-11px;left:14px;background:var(--bg2);padding:0 8px;font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+/* architecture */
+.arch{display:flex;flex-direction:column;gap:18px;flex:1}
+.arch .row{display:flex;align-items:stretch;gap:10px}
+.box{background:var(--panel);border:1.8px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.box h4{margin:0 0 4px;font-size:18px} .box p{margin:0;font-size:14px;color:#c4d3ee;line-height:1.35}
+.box.mhl{flex:2.3;border-color:var(--accent);background:rgba(245,165,36,.07)}
+.box.mhl .ag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ag span{background:var(--panel2);border:1px solid var(--accent);border-radius:9px;padding:7px 9px;font-size:14px;font-weight:650;text-align:center}
+.box.hu{border-color:var(--teal)} .box.da{border-color:#6f86b3}
+.lbl2{align-self:center;font-size:12px;color:var(--muted);text-align:center;letter-spacing:.05em;flex:none;width:74px}
+.row.sup{margin-left:25%}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ladder{display:flex;flex-direction:column;gap:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step .k{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent)}
+.step.now{border-color:var(--teal);background:rgba(45,212,191,.09)} .step.now .k{background:var(--teal);color:#06231f}
+.step b{font-size:17px;display:block} .step span{font-size:14px;color:#c4d3ee}
+/* topologia animada */
+.lgd{position:absolute;top:54px;right:72px;display:flex;gap:16px;font-size:12px;color:var(--muted)}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#topo{display:block;width:100%;height:auto;overflow:visible}
+#topo .ed{fill:none;stroke:#2f4a7e;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}
+#topo .ed.on{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 7;animation:flow .8s linear infinite}
+#topo .ed.on.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-15}}
+#topo .el{font-size:11px;fill:#6f86b3;letter-spacing:.04em}
+#topo .el.on{fill:var(--accent)}
+#topo .nd{transition:opacity .3s}
+#topo .nd rect.bx{fill:var(--panel);stroke:var(--c);stroke-opacity:.55;stroke-width:1.8}
+#topo .nd.on rect.bx{stroke-opacity:1;stroke-width:3;fill:var(--panel2)}
+#topo .nd.on{filter:drop-shadow(0 0 9px var(--c))}
+#topo.focus .nd:not(.on){opacity:.38}
+#topo.focus .ed:not(.on){opacity:.35}
+#topo .tt{font-size:14.5px;font-weight:700;fill:#fff}
+#topo .ss{font-size:12px;fill:#a9bbdc}
+#topo .oq{font-size:12.5px;fill:#cfe0ff}
+#topo .bnd{fill:rgba(245,165,36,.035);stroke:var(--accent);stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:7 6}
+#topo .bl{font-size:11.5px;font-weight:800;letter-spacing:.12em;fill:var(--accent)}
+#topo .hd{font-size:11px;font-weight:700;letter-spacing:.12em;fill:#6f86b3}
+#topo .pk{fill:#ffd28a}
+#topo .ph{fill:var(--accent);opacity:.3}
+.tcap{display:flex;align-items:center;gap:18px;margin-top:6px;padding:10px 16px;min-height:60px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tcap .stp{font-size:12px;letter-spacing:.1em;font-weight:800;color:var(--accent);white-space:nowrap;min-width:92px}
+.tcap .ttx{flex:1;font-size:17px;line-height:1.35;color:#e8eefb}
+.tctl{display:flex;align-items:center;gap:8px}
+.tctl button{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:8px;width:34px;height:32px;font-size:15px;cursor:pointer}
+.tctl button:hover{border-color:var(--accent)}
+.dots{display:flex;gap:6px;margin-left:6px}
+.dots b{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots b.on{background:var(--accent)}
+@media print{.tctl{display:none}}
+/* item 7: AI Systems */
+.agenda{gap:16px}.agenda .card{padding:16px 26px}.agenda .card:last-child{grid-column:1/-1}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:14px;flex:1}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.mini .k{font-size:12px;letter-spacing:.1em;font-weight:800;color:var(--accent)}
+.mini h3{margin:0;font-size:18px;line-height:1.22}
+.mini p{margin:0;font-size:14px;line-height:1.4;color:#c4d3ee}
+.mini .pt{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:13px;line-height:1.38;color:var(--teal)}
+.spec .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.spec .rail{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent))}
+.spec .pts{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:-12px}
+.spec .p{text-align:center;font-size:13.5px;line-height:1.3;color:#d6e0f3}
+.spec .p i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 8px;background:var(--bg);border:3px solid var(--c)}
+.code{background:#07122a;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0ff;white-space:pre;overflow:hidden}
+.code .kw{color:#ffd28a}.code .sv{color:#7fe0cf}
+ul.b.xs{gap:9px}ul.b.xs li{font-size:16.5px;line-height:1.38;padding-left:26px}ul.b.xs li::before{width:9px;height:9px;top:.5em}
+.tb2{width:100%;border-collapse:collapse;font-size:15px}
+.tb2 th,.tb2 td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.35}
+.tb2 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tb2 td:first-child{font-weight:700;color:#fff}
+svg.smx{display:block}
+.smx .st rect{fill:var(--panel);stroke:var(--blue);stroke-width:1.8}
+.smx .st.ag rect{stroke:var(--accent);stroke-width:2.4}
+.smx .st.ok rect{stroke:var(--teal)}
+.smx .st.no rect{stroke:var(--rose)}
+.smx .st text{fill:#fff;font-size:14px;font-weight:700;text-anchor:middle}
+.smx .st .sb{fill:#a9bbdc;font-size:11.5px;font-weight:400}
+.smx .tr{fill:none;stroke:#8aa0cc;stroke-width:1.8}
+.smx .lb{font-size:11.5px;fill:#9db0d3;text-anchor:middle}
+.smx .nt{font-size:12px;fill:#9db0d3}
+.ev3{display:grid;grid-template-columns:1fr 34px 1.25fr 34px 1fr;align-items:stretch}
+.ev3 .col{display:flex;flex-direction:column;gap:9px;justify-content:center}
+.ev3 .lb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ev3 .node{flex:none;padding:9px 10px;font-size:14.5px}
+.ev3 .arr{align-self:center;text-align:center}
+.bus{border:1.8px solid var(--accent);border-radius:14px;background:rgba(245,165,36,.06);padding:12px;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.bus .chip{font:600 12.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:#ffe2b0}
+.bus .lb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.rk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rk b{font-size:15.5px;color:#fff;display:block}
+.rk span{font-size:13.5px;line-height:1.35;color:#c4d3ee;display:block}
+.rk em{font-style:normal;color:var(--rose);font-size:13px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+.sg .sn{border:1.8px solid var(--c);border-radius:12px;background:var(--panel);padding:11px 12px;font-size:14.5px;line-height:1.3;position:relative}
+.sg .sn b{display:block;font-size:15.5px;color:#fff}
+.sg .sn small{display:block;margin-top:4px;color:#a9bbdc;font-size:12.5px}
+.sg .tg{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--c);margin-bottom:5px;display:block}
+.ctxbar{display:grid;grid-template-columns:1.1fr 1fr 1.5fr 1.2fr 1.5fr;gap:4px}
+.ctxbar div{padding:9px 8px;font-size:13px;font-weight:700;text-align:center;border-radius:8px;background:var(--panel2);border:1.5px solid var(--c);color:#fff;line-height:1.25}
+.tpbox{border:1.8px solid var(--c);border-radius:12px;background:var(--panel);padding:11px 14px;display:flex;flex-direction:column;gap:3px}
+.tpbox b{font-size:18px;color:var(--c)}
+.tpbox span{font-size:14px;line-height:1.38;color:#d6e0f3}
+.tparr{display:flex;justify-content:center;gap:22px;font-size:12.5px;color:var(--accent);padding:5px 0}
+.lay{display:grid;grid-template-columns:1fr 150px;gap:12px}
+.lay .ly{border:1.8px solid var(--c);border-radius:12px;background:var(--panel);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lay .ly b{font-size:17px;color:var(--c)}
+.lay .ly span{font-size:13.5px;color:#d6e0f3;text-align:right;line-height:1.35}
+.lay .side{grid-row:1 / span 5;grid-column:2;border:1.8px dashed var(--teal);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;justify-content:center;font-size:14px;color:#cfe0ff;line-height:1.35}
+.lay .side b{color:var(--teal);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+/* mapa de oportunidades */
+.c-rule{--c:var(--blue)} .c-agent{--c:var(--accent)} .c-data{--c:#8aa0cc}
+.pmap{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stg{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.stg:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:42%;font-size:22px;color:var(--accent);line-height:1;z-index:2}
+.stg .num{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+.stg h4{margin:2px 0 4px;font-size:16px;line-height:1.2}
+.stg p{margin:0;font-size:12.5px;color:#a9bbdc;line-height:1.35}
+.opps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:10px}
+.opp{border:1.8px solid var(--c);border-radius:11px;padding:10px 11px;background:rgba(255,255,255,.035);font-size:13px;line-height:1.35;color:#d6e0f3}
+.opp b{display:flex;gap:7px;align-items:flex-start;font-size:14.5px;line-height:1.25;color:#fff;margin-bottom:5px}
+.id{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#06142b;font-size:13px;font-weight:800}
+.opp .ty{display:block;margin-top:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.trans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.trans-h{margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.mx{position:relative;height:376px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mx::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.mx::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.mx .q{position:absolute;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6f86b3;font-weight:700}
+.dot{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#06142b;background:var(--c);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 2px 0}
+.lg{display:grid;grid-template-columns:1fr;gap:8px}
+.lg div{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.3;color:#d6e0f3}
+.lg .id{width:24px;height:24px}
+.lg b{color:#fff}
+.wave h3{display:flex;justify-content:space-between;align-items:baseline}
+.wave .lv{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.wave ul{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:7px}
+.wave li{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;font-size:15.5px;line-height:1.3;color:#e3ebf9}
+.wave .m{font-size:13.5px;color:#a9bbdc;line-height:1.4;border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.wave .m b{color:var(--accent)}
+.cover{justify-content:center}
+.cover .pill{display:inline-block;align-self:flex-start;border:1px solid var(--accent);color:var(--accent);padding:6px 14px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.nav{position:fixed;right:14px;top:12px;display:flex;gap:8px;z-index:9;opacity:.55;transition:opacity .2s}
+.nav:hover{opacity:1}
+.nav button{background:rgba(20,42,82,.85);color:#fff;border:1px solid var(--line);border-radius:8px;width:38px;height:34px;font-size:16px;cursor:pointer}
+.nav button:hover{border-color:var(--accent)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #stage{position:static;transform:none!important;width:1280px;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav,.bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1. CAPA -->
+<section class="slide cover">
+  <div class="pill">Gartner · Automação · Agentes de IA</div>
+  <h1>Autonomous Business</h1>
+  <div class="sub" style="font-size:32px;color:#fff;margin-bottom:20px">Previdência privada: portabilidade</div>
+  <div class="sub">Do artigo da Gartner ao desenho de um agente de IA para o fluxo de portabilidade</div>
+</section>
+
+<!-- 2. AGENDA -->
+<section class="slide">
+  <div class="eyebrow">Roteiro</div>
+  <h2>O que vamos ver</h2>
+  <div class="agenda">
+    <div class="card"><div class="n">1</div><div class="t">O artigo da Gartner sobre negócio autônomo</div></div>
+    <div class="card"><div class="n">2</div><div class="t">Linha do tempo da automação corporativa</div></div>
+    <div class="card"><div class="n">3</div><div class="t">Fluxo determinístico x fluxo agêntico</div></div>
+    <div class="card"><div class="n">4</div><div class="t">Desenho proposto para a portabilidade</div></div>
+    <div class="card"><div class="n">5</div><div class="t">Mapa de oportunidades no processo de portabilidade</div></div>
+    <div class="card"><div class="n">6</div><div class="t">Topologia animada do squad agentic AI</div></div>
+    <div class="card"><div class="n">7</div><div class="t">AI Systems: automatizar workflows de ponta a ponta</div></div>
+  </div>
+</section>
+
+<!-- 3. GARTNER A -->
+<section class="slide">
+  <div class="eyebrow">1 · Artigo da Gartner</div>
+  <h2>Negócio autônomo: a onda que vem depois do digital</h2>
+  <div class="body">
+    <ul class="b">
+      <li><b>Definição:</b> estratégia que usa tecnologia adaptável, que se aprimora sozinha (sobretudo <em>IA agêntica</em>), para decidir, agir e criar valor</li>
+      <li>Autonomia = sistemas que <b>percebem o contexto e decidem</b> sem esperar instrução humana</li>
+      <li>Amplia a autonomia de <b>pessoas e de máquinas</b>, não só a das máquinas</li>
+      <li><em>8 em 10</em> executivos esperam que seja a forma dominante de negócio até 2030 (pesquisa com 469 CEOs e líderes, mar–nov 2025)</li>
+      <li>Imperativo estratégico: até 2030, <b>liderar ou ser deslocado</b> por quem adotar primeiro</li>
+      <li>Começar exige repensar visão, produtos, operações e modelos de negócio</li>
+    </ul>
+    <div class="src">Fonte: Gartner, "Autonomous Business Is Coming, Powered by AI" (Don Scheibenreif) e comunicado de 18 mai 2026.</div>
+  </div>
+</section>
+
+<!-- 4. GARTNER B -->
+<section class="slide">
+  <div class="eyebrow">1 · Artigo da Gartner</div>
+  <h2>Os cinco componentes do negócio autônomo</h2>
+  <div class="body">
+    <div class="five">
+      <div class="card"><h3>Operações autônomas</h3><p>Sistemas que monitoram o desempenho o tempo todo, decidem com dados ao vivo e corrigem desvios sem acionar a TI.</p></div>
+      <div class="card"><h3>Força de trabalho aumentada</h3><p>Máquinas no trabalho repetitivo; pessoas supervisionam e orientam.</p><div class="big">40%</div><p>dos serviços aumentados por IA até 2028</p></div>
+      <div class="card"><h3>Produtos autoadaptáveis</h3><p>Ofertas que mudam depois do lançamento, aprendendo com o uso.</p><div class="big">25%</div><p>de participação de mercado em risco até 2030 para quem demorar</p></div>
+      <div class="card"><h3>Clientes-máquina</h3><p>Agentes que compram por algoritmo, não por hábito.</p><div class="big">US$ 18 tri</div><p>em compras geradas ou influenciadas até 2030</p></div>
+      <div class="card"><h3>Economia programável</h3><p>Contratos inteligentes, gêmeos digitais, dinheiro programável e registros seguros, para transacionar sem fricção.</p></div>
+    </div>
+    <div class="src">Fonte: Gartner (artigo público). Números são projeções do Gartner, não resultados medidos.</div>
+  </div>
+</section>
+
+<!-- 5. GARTNER C -->
+<section class="slide">
+  <div class="eyebrow">1 · Artigo da Gartner</div>
+  <h2>Como se preparar, e onde ter cautela</h2>
+  <div class="body">
+    <ul class="b sm">
+      <li><b>Três prioridades</b> (comunicado de 18 mai 2026, voltado a supply chain): sair da automação de tarefas para <em>fluxos de decisão por resultado</em>; reforçar governança, limites e contexto; preparar a equipe para supervisionar e melhorar os sistemas</li>
+      <li>Não é "ligar e esquecer": <b>risco, responsabilidade e operação real</b> pesam tanto quanto os algoritmos</li>
+      <li>O próprio Gartner prevê que <em>mais de 40%</em> dos projetos de IA agêntica serão cancelados até 2027 (custo, valor pouco claro, controles de risco fracos)</li>
+      <li>Alerta de <b>"agent washing"</b>: muito produto chamado de agente é RPA ou chatbot rebatizado</li>
+      <li>McKinsey (2026): cerca de <em>6%</em> das empresas são altas desempenhadoras, e cerca de três quartos delas redesenham os fluxos em torno da IA</li>
+    </ul>
+    <div class="src">Fontes: Gartner (comunicado 18 mai 2026; alerta de 25 jun 2025); McKinsey, The State of AI (ago 2026).</div>
+  </div>
+</section>
+
+<!-- 6. TIMELINE A -->
+<section class="slide">
+  <div class="eyebrow">2 · Linha do tempo da automação corporativa</div>
+  <h2>Das máquinas de tabular ao ERP (1890–1992)</h2>
+  <div class="body">
+    <div class="tl">
+      <div class="ti"><div class="y">1890</div><div class="h">Cartão perfurado</div><div class="d">Tabuladora de Hollerith no censo dos EUA reduz em 80% o tempo de processamento.</div></div>
+      <div class="ti"><div class="y">1959–60</div><div class="h">ERMA e COBOL</div><div class="d">Cheques lidos por máquina no Bank of America; linguagem comum para negócios.</div></div>
+      <div class="ti"><div class="y">1964</div><div class="h">IBM System/360</div><div class="d">Família de computadores que roda o mesmo software: crescer sem reescrever.</div></div>
+      <div class="ti"><div class="y">1972</div><div class="h">Nasce a SAP</div><div class="d">Cinco engenheiros deixam a IBM e fundam a SAP em Mannheim.</div></div>
+      <div class="ti"><div class="y">1979</div><div class="h">VisiCalc</div><div class="d">Primeira planilha para micros: gestor decide sem aprender COBOL.</div></div>
+      <div class="ti g"><div class="y">1990</div><div class="h">"Não automatize, elimine"</div><div class="d">Hammer propõe redesenhar processos; o Gartner cunha o termo ERP.</div></div>
+      <div class="ti"><div class="y">1992</div><div class="h">SAP R/3</div><div class="d">ERP cliente-servidor em três camadas, menos preso ao mainframe.</div></div>
+    </div>
+    <div class="take">Cada salto tirou trabalho manual do caminho. Em 1990 Hammer já dizia: o ganho vem de <b>redesenhar</b> o processo, não só de automatizar o que existe.</div>
+    <div class="src">Fontes: Computer History Museum, History of Information, Smithsonian, Wikipedia, HBR (via fontes citadas no documento base).</div>
+  </div>
+</section>
+
+<!-- 7. TIMELINE B -->
+<section class="slide">
+  <div class="eyebrow">2 · Linha do tempo da automação corporativa</div>
+  <h2>Do RPA aos agentes e ao negócio autônomo (2001–2026)</h2>
+  <div class="body">
+    <div class="tl">
+      <div class="ti"><div class="y">2001–05</div><div class="h">Origens do RPA</div><div class="d">Blue Prism nasce de bancos; UiPath é fundada em 2005.</div></div>
+      <div class="ti"><div class="y">2012</div><div class="h">Termo "RPA"</div><div class="d">Robotic Process Automation vira categoria de software.</div></div>
+      <div class="ti"><div class="y">2019</div><div class="h">Hiperautomação</div><div class="d">Gartner afirma: RPA sozinha não basta, é preciso combinar ferramentas.</div></div>
+      <div class="ti"><div class="y">2020</div><div class="h">Pix</div><div class="d">Pagamento instantâneo 24x7 do Banco Central, no Brasil.</div></div>
+      <div class="ti"><div class="y">2022</div><div class="h">ChatGPT</div><div class="d">Ponto de partida da IA generativa nas empresas.</div></div>
+      <div class="ti"><div class="y">2025</div><div class="h">Era agêntica</div><div class="d">UiPath lança plataforma agêntica (abr); Gartner alerta para agent washing (jun); MCP vai à Linux Foundation (dez).</div></div>
+      <div class="ti g"><div class="y">2026</div><div class="h">Negócio autônomo</div><div class="d">Gartner: 8 em 10 executivos esperam que seja o modelo dominante até 2030.</div></div>
+    </div>
+    <div class="take">Das <b>regras fixas</b> do RPA a sistemas que <b>decidem</b>: o Gartner chama o destino dessa linha de negócio autônomo.</div>
+    <div class="src">Fontes: Punku AI, Agentland, Gartner, UiPath, Anthropic, Banco Central via Mercado &amp; Consumo.</div>
+  </div>
+</section>
+
+<!-- 8. COMPARATIVO -->
+<section class="slide">
+  <div class="eyebrow">3 · Determinístico x agêntico</div>
+  <h2>Duas formas de automatizar</h2>
+  <div class="body">
+    <table class="tbl">
+      <thead><tr><th>Critério</th><th class="d">Fluxo determinístico (regras, RPA)</th><th class="a">Fluxo agêntico (IA)</th></tr></thead>
+      <tbody>
+        <tr><td>Entrada</td><td class="d">Dados estruturados e modelos fixos</td><td class="a">Dados não estruturados e situações novas</td></tr>
+        <tr><td>Maturidade</td><td class="d">Estabelecida</td><td class="a">Mais nova, menos provada em escala</td></tr>
+        <tr><td>Mudança de tela ou entrada</td><td class="d">O robô quebra e precisa de reprogramação</td><td class="a">Lida melhor com a mudança</td></tr>
+        <tr><td>Custo e velocidade</td><td class="d">Leve, custo previsível</td><td class="a">Mais pesado; cresce com cada iteração (tokens)</td></tr>
+        <tr><td>Auditoria</td><td class="d">Cada resultado remonta a uma regra escrita antes</td><td class="a">Exige rastrear a saída até o raciocínio e os dados</td></tr>
+        <tr><td>Erro inesperado</td><td class="d">Cai em regra de contingência</td><td class="a">Reavalia e muda de rumo, mas alucinação exige limites</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fontes: TechTarget, Unite.AI, Anthropic ("Building effective agents"). Sem benchmarks que quantifiquem as diferenças.</div>
+  </div>
+</section>
+
+<!-- 9. DIAGRAMAS DE FLUXO -->
+<section class="slide">
+  <div class="eyebrow">3 · Determinístico x agêntico</div>
+  <h2>Como cada fluxo anda, e como combiná-los</h2>
+  <div class="body">
+    <div class="lane">
+      <div><h3 style="color:var(--blue)">Determinístico</h3><p>Mesmo caminho sempre. Cada resultado remonta a uma regra.</p></div>
+      <div class="flow">
+        <div class="node n-data">Entrada estruturada</div><span class="arr">→</span>
+        <div class="node n-rule">Regra 1</div><span class="arr">→</span>
+        <div class="node n-rule">Regra 2</div><span class="arr">→</span>
+        <div class="node n-data">Saída previsível</div>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3 style="color:var(--accent)">Agêntico</h3><p>O modelo escolhe o caminho e as ferramentas. Custa mais e exige limites.</p></div>
+      <div class="flow">
+        <div class="node n-data">Objetivo</div><span class="arr">→</span>
+        <div class="loop"><span class="lbl">LAÇO DO AGENTE</span>
+          <div class="node n-agent">Modelo decide</div><span class="arr">⇄</span>
+          <div class="node n-agent">Ferramenta</div><span class="arr">→</span>
+          <div class="node n-agent">Observa o resultado</div></div>
+        <span class="arr">→</span>
+        <div class="node n-data">Resposta</div>
+      </div>
+    </div>
+    <div class="lane">
+      <div><h3 style="color:var(--teal)">Híbrido (recomendado)</h3><p>Regra no esqueleto, agente só nas etapas abertas, humano onde o risco pede.</p></div>
+      <div class="flow">
+        <div class="node n-rule">Regra<small>valida e roteia</small></div><span class="arr">→</span>
+        <div class="node n-agent">Agente<small>etapa aberta</small></div><span class="arr">→</span>
+        <div class="node n-human">Aprovação humana<small>checkpoint</small></div><span class="arr">→</span>
+        <div class="node n-rule">Regra<small>grava e audita</small></div>
+      </div>
+    </div>
+    <div class="src">Orquestração determinística mantém cada ação rastreável (Unite.AI, UiPath/diginomica, TechTarget).</div>
+  </div>
+</section>
+
+<!-- 10. COMO DECIDIR -->
+<section class="slide">
+  <div class="eyebrow">3 · Determinístico x agêntico</div>
+  <h2>Como decidir, aplicado à portabilidade</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h3>Quatro perguntas</h3>
+        <ul class="b sm" style="gap:9px">
+          <li style="font-size:18px">A regra é <b>conhecida e estável</b>? Automação tradicional.</li>
+          <li style="font-size:18px">A entrada é <b>não estruturada</b> ou varia demais? Agente.</li>
+          <li style="font-size:18px">A decisão exige <b>auditoria forte</b>? Fluxo determinístico controla, agente restrito a uma etapa com aprovação humana.</li>
+          <li style="font-size:18px">O ganho <b>paga o custo</b>? Agentes usam cerca de 4x os tokens de um chat.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Na portabilidade</h3>
+        <p style="margin-bottom:12px"><span class="tag t-rule">Determinístico</span> &nbsp;Elegibilidade, prazos, conciliação das liquidações: regra conhecida, auditável, erro previsível.</p>
+        <p style="margin-bottom:12px"><span class="tag t-agent">Agêntico</span> &nbsp;Leitura do termo de portabilidade, triagem de documentos divergentes ou texto livre, respostas a dúvidas da operação.</p>
+        <p><span class="tag t-human">Humano</span> &nbsp;Validação do analista nos casos de risco ou baixa confiança.</p>
+      </div>
+    </div>
+    <div class="take" style="margin-top:22px">As quatro perguntas são uma síntese das fontes (ordem minha), não um método publicado. Em muitos processos reais a resposta é <b>híbrida</b>.</div>
+  </div>
+</section>
+
+<!-- 11. ARQUITETURA -->
+<section class="slide">
+  <div class="eyebrow">4 · Desenho proposto</div>
+  <h2>Arquitetura do agente de portabilidade</h2>
+  <div class="body">
+    <div class="arch">
+      <div class="row" style="flex:1">
+        <div class="box hu" style="flex:1"><h4>Analista de operações</h4><p>Tira dúvidas de portabilidade de entrada e de saída</p></div>
+        <div class="lbl2">terminal</div>
+        <div class="box" style="flex:1"><h4>Console CLI</h4><p>Sessão com várias interações</p></div>
+        <div class="lbl2">chama</div>
+        <div class="box mhl"><h4 style="color:var(--accent)">Aplicação MHL (camada de IA)</h4>
+          <p>Orquestra agentes, checkpoints e aprovação humana</p>
+          <div class="ag"><span>extrator</span><span>triagem</span><span>analista</span><span>assistente</span></div></div>
+        <div class="lbl2">MCP</div>
+        <div class="box" style="flex:1.2"><h4>ECS Radahn (Go)</h4><p>Único caminho até os dados; lê só as tabelas do pipeline</p></div>
+        <div class="lbl2">consulta</div>
+        <div class="box da" style="flex:1.1"><h4>Aurora PostgreSQL</h4><p>Tabelas do pipeline de portabilidade</p></div>
+      </div>
+      <div class="row" style="flex:none;justify-content:center;gap:16px">
+        <div class="box" style="flex:1"><h4>Bedrock (Claude)</h4><p>Modelo de linguagem</p></div>
+        <div class="box" style="flex:1"><h4>Bedrock Knowledge Base</h4><p>RAG sobre regras e manuais de portabilidade</p></div>
+        <div class="box" style="flex:1"><h4>Auditoria persistida</h4><p>Cada pergunta, consulta e resposta fica registrada</p></div>
+      </div>
+    </div>
+    <div class="take" style="margin-top:14px;font-size:16px">Controle de acesso: o analista <b>não acessa a conta da nuvem</b> diretamente, e o agente só chega ao dado pelo servidor MCP. Isso limita permissões, como pede a boa prática de segurança para agentes.</div>
+  </div>
+</section>
+
+<!-- 12. FLUXO DO CASO -->
+<section class="slide">
+  <div class="eyebrow">4 · Desenho proposto</div>
+  <h2>Um caso de ponta a ponta, com humano no laço</h2>
+  <div class="body">
+    <div class="flow" style="margin-top:6px;gap:8px">
+      <div class="node n-agent"><b>1 · Extrator</b><small>lê o termo de portabilidade</small></div><span class="arr">→</span>
+      <div class="node n-rule"><b>2 · Regras</b><small>elegibilidade e prazos, determinísticos</small></div><span class="arr">→</span>
+      <div class="node n-agent"><b>3 · Triagem</b><small>casos com texto livre ou divergência</small></div><span class="arr">→</span>
+      <div class="node n-human"><b>4 · Analista</b><small>valida no checkpoint</small></div><span class="arr">→</span>
+      <div class="node n-data"><b>5 · Auditoria</b><small>registro persistido</small></div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:34px">
+      <div class="card"><h3 style="color:var(--blue)">Determinístico</h3><p>O que tem regra conhecida (elegibilidade, prazos, conciliação com as mensagens TDP) continua em código, previsível e auditável.</p></div>
+      <div class="card"><h3 style="color:var(--accent)">Agêntico</h3><p>O agente entra onde a regra não alcança: ler o termo, classificar o caso e responder dúvidas em várias interações, com ferramentas tipadas do domínio.</p></div>
+      <div class="card"><h3 style="color:var(--teal)">Humano</h3><p>Checkpoints definem o que o agente pode fazer sozinho. O analista decide nos casos de risco ou baixa confiança.</p></div>
+    </div>
+    <div class="src">Papéis de triagem, analista e assistente: proposta a validar com a equipe. O extrator lê o termo de portabilidade.</div>
+  </div>
+</section>
+
+<!-- 13. GARTNER x DESENHO -->
+<section class="slide">
+  <div class="eyebrow">4 · Desenho proposto</div>
+  <h2>Do desenho ao negócio autônomo</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:30px">
+      <table class="tbl" style="font-size:16px">
+        <thead><tr><th>Componente Gartner</th><th>No agente</th><th>Ligação</th></tr></thead>
+        <tbody>
+          <tr><td>Força de trabalho aumentada</td><td>Console para a operação, analista valida</td><td class="s-strong">Forte</td></tr>
+          <tr><td>Operações autônomas</td><td>Agentes com checkpoints e aprovação</td><td class="s-strong">Forte</td></tr>
+          <tr><td>Economia programável</td><td>Conciliação das liquidações</td><td class="s-mid">Média</td></tr>
+          <tr><td>Produtos autoadaptáveis</td><td>RAG realimentado pelas dúvidas</td><td class="s-weak">Oportunidade</td></tr>
+          <tr><td>Clientes-máquina</td><td>Mensagens TDP entre instituições</td><td class="s-weak">Fraca</td></tr>
+        </tbody>
+      </table>
+      <div class="ladder">
+        <div class="step now"><div class="k">1</div><div><b>Assiste (hoje)</b><span>Responde dúvidas; analista decide</span></div></div>
+        <div class="step"><div class="k">2</div><div><b>Recomenda com evidência</b><span>Propõe a ação e cita a fonte</span></div></div>
+        <div class="step"><div class="k">3</div><div><b>Age com checkpoint</b><span>Casos de alta confiança, com auditoria</span></div></div>
+        <div class="step"><div class="k">4</div><div><b>Age e audita depois</b><span>Só onde o risco permite</span></div></div>
+      </div>
+    </div>
+    <div class="src">Leitura própria a partir do desenho; os níveis de autonomia são proposta, não método do Gartner.</div>
+  </div>
+</section>
+
+<!-- 14. MAPA DE OPORTUNIDADES -->
+<section class="slide">
+  <div class="eyebrow">5 · Mapa de oportunidades</div>
+  <h2>Mapa de oportunidades no processo de portabilidade</h2>
+  <div class="body">
+    <div class="pmap">
+      <div class="stg"><div class="num">ETAPA 1</div><h4>Recebimento do termo</h4><p>Canais IFA/EA, API e envio do termo (TDP0001)</p></div>
+      <div class="stg"><div class="num">ETAPA 2</div><h4>Análise e desfecho</h4><p>Motor de elegibilidade define o desfecho do caso</p></div>
+      <div class="stg"><div class="num">ETAPA 3</div><h4>Devolução e recusa</h4><p>TDP0012 devolução, TDP0002 recusa definitiva</p></div>
+      <div class="stg"><div class="num">ETAPA 4</div><h4>Retenção</h4><p>Desistência vira recusa com motivo retenção</p></div>
+      <div class="stg"><div class="num">ETAPA 5</div><h4>Liquidação e conciliação</h4><p>TDP0003/0004, corte às 17h, PIX ou TED</p></div>
+      <div class="stg"><div class="num">ETAPA 6</div><h4>Alocação e confirmação</h4><p>Plano de destino, mainframe, TDP0005</p></div>
+    </div>
+    <div class="opps">
+      <div class="opp c-agent"><b><span class="id">1</span>Validação do termo</b>Confere plano, CNPJ do fundo, processo SUSEP e data de nascimento, os motivos de devolução.<span class="ty">Agente + regra</span></div>
+      <div class="opp c-agent"><b><span class="id">3</span>Triagem da análise manual</b>Resume o caso e sugere o desfecho, com a evidência. O analista decide.<span class="ty">Agente + humano</span></div>
+      <div class="opp c-agent"><b><span class="id">4</span>Correção assistida</b>Aponta o campo errado e prepara o reenvio. O backoffice aprova.<span class="ty">Agente + humano</span></div>
+      <div class="opp c-rule"><b><span class="id">5</span>Acompanhamento da retenção</b>Sem mensagem do SIDE no período: alerta de prazo e visão dos casos abertos.<span class="ty">Regra</span></div>
+      <div class="opp c-rule"><b><span class="id">6</span>Divergências na conciliação</b>Regra casa o que é exato; o agente explica crédito fora do corte e valor somado.<span class="ty">Regra + agente</span></div>
+      <div class="opp c-agent"><b><span class="id">7</span>Falhas de alocação</b>Classifica a causa da falha no mainframe e sugere o reprocessamento.<span class="ty">Agente + checkpoint</span></div>
+    </div>
+    <div class="trans-h">Transversais ao processo</div>
+    <div class="trans" style="margin-top:8px">
+      <div class="opp c-rule"><b><span class="id">2</span>Monitor de prazos regulatórios</b>Alertas do cálculo no 2º dia útil, efetivação em até 10, recepção em até 2 e comprovantes em até 7 dias úteis.<span class="ty">Regra</span></div>
+      <div class="opp c-agent"><b><span class="id">8</span>Assistente de dúvidas da operação</b>RAG sobre as regras de entrada e de saída, em console de terminal.<span class="ty">Agente</span></div>
+      <div class="opp c-data"><b><span class="id">9</span>Auditoria e observabilidade</b>Trilha ponta a ponta que permite subir o nível de autonomia com segurança.<span class="ty">Habilitador</span></div>
+    </div>
+    <div class="src">Processo de portabilidade de entrada (lado cessionária). Saída: padrões equivalentes, a mapear no levantamento FIT/GAP. Oportunidades são hipóteses a validar com a operação.</div>
+  </div>
+</section>
+
+<!-- 15. MATRIZ IMPACTO x ESFORÇO -->
+<section class="slide">
+  <div class="eyebrow">5 · Mapa de oportunidades</div>
+  <h2>Impacto x esforço: por onde começar</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+      <div>
+        <div class="axis" style="margin:0 2px 6px"><span>↑ Impacto na operação</span><span></span></div>
+        <div class="mx">
+          <div class="q" style="left:12px;top:10px">Prioridade</div>
+          <div class="q" style="right:12px;top:10px">Apostas estratégicas</div>
+          <div class="q" style="left:12px;bottom:10px">Oportunidades pontuais</div>
+          <div class="q" style="right:12px;bottom:10px">Rever depois</div>
+          <div class="dot c-agent" style="left:52%;top:26%">1</div>
+          <div class="dot c-rule" style="left:18%;top:38%">2</div>
+          <div class="dot c-agent" style="left:82%;top:18%">3</div>
+          <div class="dot c-agent" style="left:56%;top:42%">4</div>
+          <div class="dot c-rule" style="left:12%;top:64%">5</div>
+          <div class="dot c-rule" style="left:64%;top:10%">6</div>
+          <div class="dot c-agent" style="left:88%;top:58%">7</div>
+          <div class="dot c-agent" style="left:32%;top:50%">8</div>
+          <div class="dot c-data" style="left:34%;top:20%">9</div>
+        </div>
+        <div class="axis"><span>Menor esforço</span><span>Esforço de implementação →</span></div>
+      </div>
+      <div class="lg">
+        <div><span class="id c-data">9</span><span><b>Auditoria e observabilidade.</b> Habilita todo o resto.</span></div>
+        <div><span class="id c-rule">6</span><span><b>Divergências na conciliação.</b> Alto impacto, regra já existe.</span></div>
+        <div><span class="id c-agent">1</span><span><b>Validação do termo.</b> Ataca os motivos de devolução.</span></div>
+        <div><span class="id c-rule">2</span><span><b>Monitor de prazos.</b> Regra simples, ganho claro.</span></div>
+        <div><span class="id c-agent">4</span><span><b>Correção assistida.</b> Depende de 1 e do backoffice.</span></div>
+        <div><span class="id c-agent">8</span><span><b>Assistente de dúvidas.</b> Já está no desenho.</span></div>
+        <div><span class="id c-agent">3</span><span><b>Triagem da análise manual.</b> Alto impacto e risco.</span></div>
+        <div><span class="id c-agent">7</span><span><b>Falhas de alocação.</b> Mexe no mainframe, esforço alto.</span></div>
+        <div><span class="id c-rule">5</span><span><b>Acompanhamento da retenção.</b> Baixo esforço, ganho menor.</span></div>
+      </div>
+    </div>
+    <div class="take" style="margin-top:20px;font-size:16px">As posições são <b>hipótese</b> de priorização. Validar com dados reais: volume de devoluções, de análises manuais e de falhas de alocação. Cor do ponto: <span style="color:var(--blue)">regra</span>, <span style="color:var(--accent)">agente</span> ou <span style="color:#8aa0cc">habilitador</span>.</div>
+  </div>
+</section>
+
+<!-- 16. ONDAS -->
+<section class="slide">
+  <div class="eyebrow">5 · Mapa de oportunidades</div>
+  <h2>Ondas de entrega, da assistência à autonomia</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:repeat(3,1fr);flex:1">
+      <div class="card wave" style="display:flex;flex-direction:column">
+        <h3>Onda 1 <span class="lv">Nível 1 · Assiste</span></h3>
+        <p style="color:var(--teal);font-size:14px;margin:0">Gartner: força de trabalho aumentada</p>
+        <ul>
+          <li><span class="id c-data">9</span>Auditoria e observabilidade</li>
+          <li><span class="id c-rule">2</span>Monitor de prazos regulatórios</li>
+          <li><span class="id c-agent">8</span>Assistente de dúvidas da operação</li>
+          <li><span class="id c-rule">5</span>Acompanhamento da retenção</li>
+        </ul>
+        <div class="m"><b>Como medir:</b> prazos em risco detectados antes do vencimento; tempo para responder uma dúvida.</div>
+      </div>
+      <div class="card wave" style="display:flex;flex-direction:column">
+        <h3>Onda 2 <span class="lv">Nível 2 · Recomenda</span></h3>
+        <p style="color:var(--teal);font-size:14px;margin:0">Gartner: operações autônomas, em parte</p>
+        <ul>
+          <li><span class="id c-agent">1</span>Validação do termo</li>
+          <li><span class="id c-agent">4</span>Correção assistida da devolução</li>
+          <li><span class="id c-rule">6</span>Divergências na conciliação</li>
+        </ul>
+        <div class="m"><b>Como medir:</b> percentual de termos devolvidos; percentual de créditos conciliados sem intervenção.</div>
+      </div>
+      <div class="card wave" style="display:flex;flex-direction:column">
+        <h3>Onda 3 <span class="lv">Nível 3 · Age</span></h3>
+        <p style="color:var(--teal);font-size:14px;margin:0">Gartner: operações autônomas, com checkpoint</p>
+        <ul>
+          <li><span class="id c-agent">3</span>Triagem da análise manual</li>
+          <li><span class="id c-agent">7</span>Falhas de alocação</li>
+        </ul>
+        <div class="m"><b>Como medir:</b> tempo da análise manual; percentual de falhas resolvidas sem intervenção.</div>
+      </div>
+    </div>
+    <div class="take" style="margin-top:18px;font-size:16px">A ordem segue o risco: começa onde o agente só <b>assiste</b> e sobe de nível conforme a auditoria prova a qualidade. Ordem e métricas são proposta.</div>
+  </div>
+</section>
+
+<!-- 17. TOPOLOGIA ANIMADA -->
+<section class="slide">
+  <div class="eyebrow">6 · Topologia animada</div>
+  <h2 style="margin-bottom:6px">Topologia do squad agentic AI: portabilidade</h2>
+  <div class="lgd">
+    <span><i style="background:#f5a524"></i>Agente</span>
+    <span><i style="background:#5aa2ff"></i>Regra determinística</span>
+    <span><i style="background:#2dd4bf"></i>Pessoa</span>
+    <span><i style="background:#8aa0cc"></i>Dados e plataforma</span>
+  </div>
+  <div class="body">
+    <svg id="topo" viewBox="0 0 1136 440" role="img" aria-label="Topologia do squad de agentes e pessoas na portabilidade"></svg>
+    <div class="tcap">
+      <div class="stp" id="tstp">PASSO 1 / 8</div>
+      <div class="ttx" id="ttx"></div>
+      <div class="tctl"><button id="tprev" aria-label="Passo anterior">‹</button><button id="tplay" aria-label="Pausar">⏸</button><button id="tnext" aria-label="Próximo passo">›</button><span class="dots" id="tdots"></span></div>
+    </div>
+    <div class="src" style="margin-top:8px">Proposta a partir do desenho em andamento. A chamada ao motor de elegibilidade e o papel do backoffice são hipóteses a validar.</div>
+  </div>
+</section>
+
+<!-- 18. ITEM 7 VISÃO GERAL -->
+<section class="slide">
+  <div class="eyebrow">7 · AI Systems</div>
+  <h2 style="margin-bottom:8px">Automatizar workflows de ponta a ponta</h2>
+  <div class="sub" style="font-size:19px;margin-bottom:16px">Oito blocos que levam um agente da demonstração a um processo confiável, com a portabilidade como exemplo.</div>
+  <div class="body">
+    <div class="g4">
+      <div class="mini"><span class="k">7.1</span><h3>Agentic x deterministic workflows</h3><p>Quem decide o caminho: o código ou o modelo.</p><div class="pt">Regra no esqueleto, agente nas etapas abertas.</div></div>
+      <div class="mini"><span class="k">7.2</span><h3>Tool calling e function calling</h3><p>Como o modelo pede ações que a aplicação executa.</p><div class="pt">Ferramentas tipadas, como verificar_elegibilidade.</div></div>
+      <div class="mini"><span class="k">7.3</span><h3>State machines e orquestração</h3><p>Estados e transições explícitos, com um orquestrador.</p><div class="pt">Recebida, em análise, devolvida, liberada, concluída.</div></div>
+      <div class="mini"><span class="k">7.4</span><h3>Event-driven architecture</h3><p>Serviços reagem a fatos, em vez de chamarem uns aos outros.</p><div class="pt">As mensagens TDP são o ponto de partida dos eventos.</div></div>
+      <div class="mini"><span class="k">7.5</span><h3>Human-in-the-loop</h3><p>O fluxo pausa e retoma com a decisão de uma pessoa.</p><div class="pt">Checkpoint do time de operações nos casos de risco.</div></div>
+      <div class="mini"><span class="k">7.6</span><h3>Idempotência, retries e compensação</h3><p>Falhar sem duplicar e sem deixar o processo pela metade.</p><div class="pt">Reenvio de termo, conciliação e reprocessamento no mainframe.</div></div>
+      <div class="mini"><span class="k">7.7</span><h3>Context engineering</h3><p>Curar o que o modelo vê a cada passo.</p><div class="pt">Regras por RAG, estado do caso vindo do banco.</div></div>
+      <div class="mini"><span class="k">7.8</span><h3>Temporal</h3><p>Execução durável: o fluxo sobrevive a falhas e a esperas longas.</p><div class="pt">Opção a avaliar para fluxos longos, com espera por cedente e analista.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19. 7.1 -->
+<section class="slide">
+  <div class="eyebrow">7.1 · AI Systems</div>
+  <h2 style="margin-bottom:14px">Agentic workflows x deterministic workflows</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card"><h3 style="color:var(--blue)">Workflow determinístico</h3><p>Modelos e ferramentas seguem <b>caminhos de código predefinidos</b>. Mesma entrada, mesmo caminho, auditoria simples.</p></div>
+      <div class="card"><h3 style="color:var(--accent)">Workflow agêntico</h3><p>O próprio <b>modelo dirige o processo</b> e a escolha das ferramentas. Serve a problemas abertos, com mais custo e risco.</p></div>
+    </div>
+    <div class="spec" style="margin-top:22px">
+      <div class="ends"><span>Mais previsível e barato</span><span>Mais flexível, com mais custo e risco</span></div>
+      <div class="rail"></div>
+      <div class="pts">
+        <div class="p" style="--c:#5aa2ff"><i></i>Regras e código</div>
+        <div class="p" style="--c:#6fb0e8"><i></i>Encadeamento de prompts</div>
+        <div class="p" style="--c:#8bb9c8"><i></i>Roteamento</div>
+        <div class="p" style="--c:#b0b890"><i></i>Paralelização</div>
+        <div class="p" style="--c:#d4ad5a"><i></i>Orquestrador e trabalhadores</div>
+        <div class="p" style="--c:#eba93a"><i></i>Avaliador e otimizador</div>
+        <div class="p" style="--c:#f5a524"><i></i>Agente autônomo</div>
+      </div>
+    </div>
+    <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px">
+      <div class="card"><span class="tag t-rule">Determinístico</span><p style="margin-top:9px">Elegibilidade, prazos, conciliação das liquidações e as transições da máquina de estados.</p></div>
+      <div class="card"><span class="tag t-human">Workflow com LLM</span><p style="margin-top:9px">Extrair os campos do termo, validar e rotear: o código define a ordem, o modelo trabalha em cada passo.</p></div>
+      <div class="card"><span class="tag t-agent">Agente</span><p style="margin-top:9px">Triagem de casos com texto livre e dúvidas da operação: o modelo escolhe as ferramentas.</p></div>
+    </div>
+    <div class="take" style="margin-top:16px;font-size:16.5px">Orientação da Anthropic: começar pela solução mais simples e só subir de nível quando a complexidade melhorar o resultado de forma mensurável.</div>
+    <div class="src">Fontes: Anthropic, "Building effective agents" (workflows, agentes e cinco padrões); Unite.AI e TechTarget (regras x agentes). Posição da portabilidade no espectro: proposta.</div>
+  </div>
+</section>
+
+<!-- 20. 7.2 -->
+<section class="slide">
+  <div class="eyebrow">7.2 · AI Systems</div>
+  <h2 style="margin-bottom:14px">Tool calling e function calling</h2>
+  <div class="body">
+    <div class="flow" style="gap:8px;align-items:stretch">
+      <div class="node n-data"><b>1 · A aplicação define as ferramentas</b><small>nome, descrição e schema JSON</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-agent"><b>2 · O modelo decide</b><small>responde com stop_reason "tool_use" e os argumentos em JSON</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-rule"><b>3 · A aplicação valida e executa</b><small>o modelo nunca executa nada sozinho</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-data"><b>4 · Devolve o tool_result</b><small>o laço segue enquanto o stop_reason for "tool_use"</small></div>
+    </div>
+    <div class="cols" style="grid-template-columns:500px 1fr;gap:26px;margin-top:22px;align-items:start">
+      <div>
+        <div class="code"><span class="kw">{</span>
+  <span class="kw">"name"</span>: <span class="sv">"consultar_status_termo"</span>,
+  <span class="kw">"description"</span>: <span class="sv">"Status atual de um termo de
+    portabilidade de entrada. Somente leitura."</span>,
+  <span class="kw">"input_schema"</span>: {
+    <span class="kw">"type"</span>: <span class="sv">"object"</span>,
+    <span class="kw">"properties"</span>: {
+      <span class="kw">"numero_termo"</span>: { <span class="kw">"type"</span>: <span class="sv">"string"</span> }
+    },
+    <span class="kw">"required"</span>: [<span class="sv">"numero_termo"</span>]
+  }
+<span class="kw">}</span></div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:8px">Exemplo ilustrativo de ferramenta de leitura.</div>
+      </div>
+      <ul class="b xs">
+        <li><b>Tool calling e function calling</b> são o mesmo mecanismo: o modelo propõe a chamada, a aplicação executa</li>
+        <li><b>Poucas ferramentas bem definidas</b> para fluxos de alto impacto, em vez de embrulhar cada endpoint de API</li>
+        <li><b>Ferramentas do domínio</b>, com schema tipado, como <em>verificar_elegibilidade</em> e <em>registrar_pendencia</em>, e validação em código</li>
+        <li><b>Leitura separada de escrita</b>, com mínimo privilégio. Escrita pede chave idempotente e, no risco, aprovação (7.5 e 7.6)</li>
+        <li><b>MCP</b> padroniza como expor ferramentas e dados ao agente</li>
+      </ul>
+    </div>
+    <div class="src">Fontes: Claude Platform Docs, "How tool use works"; Anthropic, "Writing tools for agents"; Thoughtworks (12 jun 2026). Leitura x escrita e chave idempotente: recomendação minha.</div>
+  </div>
+</section>
+
+<!-- 21. 7.3 -->
+<section class="slide">
+  <div class="eyebrow">7.3 · AI Systems</div>
+  <h2 style="margin-bottom:12px">State machines e workflow orchestration</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:740px 1fr;gap:24px;align-items:start">
+      <svg class="smx" viewBox="0 0 740 296" width="740" height="296" role="img" aria-label="Máquina de estados da portabilidade de entrada">
+        <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8aa0cc"/></marker></defs>
+        <path class="tr" d="M100,54 L128,54" marker-end="url(#arS)"/>
+        <path class="tr" d="M228,54 L256,54" marker-end="url(#arS)"/>
+        <path class="tr" d="M356,54 L384,54" marker-end="url(#arS)"/>
+        <path class="tr" d="M484,54 L512,54" marker-end="url(#arS)"/>
+        <path class="tr" d="M612,54 L640,54" marker-end="url(#arS)"/>
+        <text class="lb" x="242" y="22">pagamento</text>
+        <path class="tr" d="M156,78 L84,170" marker-start="url(#arS)" marker-end="url(#arS)"/>
+        <path class="tr" d="M182,78 L212,170" marker-end="url(#arS)"/>
+        <path class="tr" d="M208,78 L396,170" marker-end="url(#arS)"/>
+        <path class="tr" d="M270,198 L270,198"/>
+        <path class="tr" d="M360,198 L274,198" marker-end="url(#arS)"/>
+        <text class="lb" x="317" y="190">desistência</text>
+        <path class="tr" d="M440,170 C440,122 345,124 340,78" marker-end="url(#arS)"/>
+        <text class="lb" x="446" y="126" style="text-anchor:start">segue</text>
+        <g class="st"><rect x="0" y="30" width="100" height="48" rx="10"/><text x="50" y="52">Recebida</text><text class="sb" x="50" y="68">TDP0001</text></g>
+        <g class="st ag"><rect x="128" y="30" width="100" height="48" rx="10"/><text x="178" y="52">Em análise</text><text class="sb" x="178" y="68">motor e triagem</text></g>
+        <g class="st"><rect x="256" y="30" width="100" height="48" rx="10"/><text x="306" y="52">Liberada</text><text class="sb" x="306" y="68">TDP0003</text></g>
+        <g class="st"><rect x="384" y="30" width="100" height="48" rx="10"/><text x="434" y="52">Conciliada</text><text class="sb" x="434" y="68">valor x termo</text></g>
+        <g class="st"><rect x="512" y="30" width="100" height="48" rx="10"/><text x="562" y="52">Alocada</text><text class="sb" x="562" y="68">no plano</text></g>
+        <g class="st ok"><rect x="640" y="30" width="100" height="48" rx="10"/><text x="690" y="52">Concluída</text><text class="sb" x="690" y="68">TDP0005</text></g>
+        <g class="st ag"><rect x="20" y="170" width="100" height="56" rx="10"/><text x="70" y="192">Devolvida</text><text class="sb" x="70" y="208">TDP0012</text><text class="sb" x="70" y="221">volta à análise</text></g>
+        <g class="st no"><rect x="170" y="170" width="100" height="56" rx="10"/><text x="220" y="192">Recusada</text><text class="sb" x="220" y="208">TDP0002</text><text class="sb" x="220" y="221">estado final</text></g>
+        <g class="st"><rect x="360" y="170" width="100" height="56" rx="10"/><text x="410" y="192">Em retenção</text><text class="sb" x="410" y="208">desistência</text><text class="sb" x="410" y="221">vira recusa</text></g>
+        <text class="nt" x="0" y="256">Desfecho do motor de elegibilidade, por prioridade: análise manual, recusa, devolução, retenção, pagamento.</text>
+        <rect x="0" y="272" width="11" height="11" rx="3" fill="none" stroke="#f5a524" stroke-width="2.4"/><text class="nt" x="17" y="282">agente propõe a transição</text>
+        <rect x="220" y="272" width="11" height="11" rx="3" fill="none" stroke="#2dd4bf" stroke-width="1.8"/><text class="nt" x="237" y="282">final com sucesso</text>
+        <rect x="380" y="272" width="11" height="11" rx="3" fill="none" stroke="#ff7a8a" stroke-width="1.8"/><text class="nt" x="397" y="282">final de recusa</text>
+      </svg>
+      <div class="card" style="padding:16px 18px">
+        <h3 style="font-size:18px;margin-bottom:8px">O agente propõe, a máquina valida</h3>
+        <ul class="b xs">
+          <li>Estados e transições permitidas ficam <b>explícitos</b>: salto fora do mapa é recusado</li>
+          <li>A máquina <b>grava o evento</b> e persiste o estado, então o caso retoma de onde parou</li>
+          <li><b>Orquestração</b>: um controlador comanda os passos e as compensações. <b>Coreografia</b>: cada serviço reage a eventos, sem controlador</li>
+          <li><b>Step Functions</b>: estados Task, Choice, Parallel e Map, com Retry e Catch. <b>Temporal</b>: o workflow é código (7.8)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">Estados e mensagens a partir do Event Storming da portabilidade de entrada; nomes e transições são proposta a validar. Fontes: Microsoft Azure Architecture Center (Saga); AWS Step Functions.</div>
+  </div>
+</section>
+
+<!-- 22. 7.4 -->
+<section class="slide">
+  <div class="eyebrow">7.4 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Event-driven architecture</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:24px;align-items:start">
+      <div>
+        <div class="ev3">
+          <div class="col"><span class="lb">Produtores</span>
+            <div class="node n-data">Worker que consome o SIDE<small>mensagens TDP</small></div>
+            <div class="node n-data">API do canal<small>nova solicitação</small></div>
+            <div class="node n-agent">Agentes<small>classificações e decisões</small></div>
+          </div>
+          <span class="arr">→</span>
+          <div class="bus"><span class="lb">Tópicos de eventos</span>
+            <div class="chip">TermoRecebido</div><div class="chip">TermoDevolvido</div><div class="chip">PortabilidadeRecusada</div><div class="chip">ValoresLiberados</div><div class="chip">CreditoAlocado</div><div class="chip">CasoClassificado</div>
+          </div>
+          <span class="arr">→</span>
+          <div class="col"><span class="lb">Consumidores</span>
+            <div class="node n-rule">Motor de elegibilidade</div>
+            <div class="node n-rule">Conciliação das liquidações</div>
+            <div class="node n-agent">Agentes</div>
+            <div class="node n-data">Auditoria e notificações</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:8px">Nomes de eventos: proposta, em linguagem do domínio.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="rk"><b>Notificação de evento</b><span>Avisa que algo mudou, sem esperar resposta.</span><em>Risco: o fluxo fica implícito e difícil de depurar.</em></div>
+        <div class="rk"><b>Estado transportado no evento</b><span>O evento leva os dados e o consumidor mantém a sua cópia.</span><em>Risco: dados duplicados em várias cópias.</em></div>
+        <div class="rk"><b>Event sourcing</b><span>O log de eventos é a fonte da verdade.</span><em>Risco: reprocessar quando há sistemas externos; evolução do schema.</em></div>
+        <div class="rk"><b>CQRS</b><span>Modelos separados para leitura e escrita.</span><em>Risco: complexidade que precisa compensar.</em></div>
+      </div>
+    </div>
+    <div class="take" style="margin-top:16px;font-size:16px">Evento não é comando disfarçado, e a entrega pode se repetir: todo consumidor precisa ser <b>idempotente</b> (7.6). Coreografia serve a fluxos simples; com muitos passos, um orquestrador (7.3) deixa o caminho visível.</div>
+    <div class="src">Fontes: Martin Fowler, "What do you mean by Event-Driven?" (2017); Microsoft Azure Architecture Center (Saga). O pipeline já usa Kafka; a escolha dos eventos é proposta.</div>
+  </div>
+</section>
+
+<!-- 23. 7.5 -->
+<section class="slide">
+  <div class="eyebrow">7.5 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Human-in-the-loop</h2>
+  <div class="body">
+    <div class="flow" style="gap:8px;align-items:stretch">
+      <div class="node n-agent"><b>Agente propõe</b><small>ação com a evidência</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-rule"><b>Checkpoint</b><small>fluxo pausa com o estado salvo</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-human"><b>Pessoa decide</b><small>aprova, corrige ou escala</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-rule"><b>Fluxo retoma</b><small>com a decisão registrada</small></div><span class="arr" style="align-self:center">→</span>
+      <div class="node n-data"><b>Sem resposta no prazo</b><small>recusa ou escala</small></div>
+    </div>
+    <div class="cols" style="grid-template-columns:1.35fr 1fr;gap:24px;margin-top:20px;align-items:start">
+      <table class="tb2">
+        <thead><tr><th>Gatilho</th><th>Exemplo na portabilidade</th><th>Resposta</th></tr></thead>
+        <tbody>
+          <tr><td>Efeito irreversível ou financeiro</td><td>Alocar valores no plano; reenviar o termo</td><td>Aprovação antes de agir</td></tr>
+          <tr><td>Baixa confiança do agente</td><td>Termo ilegível ou campos divergentes</td><td>Revisão e correção</td></tr>
+          <tr><td>Regra ambígua ou caso novo</td><td>Análise manual, o desfecho de maior prioridade</td><td>Escalar ao analista</td></tr>
+          <tr><td>Prazo regulatório perto</td><td>Cálculo no 2º dia útil; efetivação em até 10 dias úteis</td><td>Timer: lembrar e escalar</td></tr>
+        </tbody>
+      </table>
+      <div class="card" style="padding:14px 16px">
+        <h3 style="font-size:17px;margin-bottom:8px">Como implementar</h3>
+        <ul class="b xs">
+          <li>Pausar com <b>estado persistido</b> e retomar com a decisão (checkpointer, Signal ou task token)</li>
+          <li>A decisão é um <b>dado estruturado</b>: quem, o quê, comentário e horário</li>
+          <li>O <b>timeout</b> tem caminho definido: recusar ou escalar</li>
+          <li>Tudo no histórico vira <b>trilha de auditoria</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">Fontes: Temporal, "Approval Pattern"; AWS Step Functions (callback com task token); LangGraph (durable execution). Gatilhos e exemplos: proposta a validar com a operação.</div>
+  </div>
+</section>
+
+<!-- 24. 7.6 -->
+<section class="slide">
+  <div class="eyebrow">7.6 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Idempotência, retries e compensação</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:14px">
+      <div class="card" style="padding:14px 16px"><h3 style="color:var(--teal);font-size:19px">Idempotência</h3><p style="margin-bottom:8px"><b>Repetir a operação não muda o resultado.</b></p>
+        <ul class="b xs"><li>Use <b>chave de negócio estável</b>; o ID do workflow sozinho não basta</li><li>O consumidor descarta duplicatas</li><li>Na portabilidade: número do termo e tipo de mensagem; a conciliação já usa o TDP0003 como chave</li></ul></div>
+      <div class="card" style="padding:14px 16px"><h3 style="color:var(--accent);font-size:19px">Retries</h3><p style="margin-bottom:8px"><b>Tentar de novo só o que é transitório.</b></p>
+        <ul class="b xs"><li>Backoff exponencial com jitter e limite de tentativas</li><li>Esgotou: fila de falhas e reprocessamento, sem laço infinito</li><li>Na portabilidade: worker de reprocessamento das falhas nas transações do mainframe</li></ul></div>
+      <div class="card" style="padding:14px 16px"><h3 style="color:var(--blue);font-size:19px">Compensação (Saga)</h3><p style="margin-bottom:8px"><b>Desfazer o já feito quando um passo falha.</b></p>
+        <ul class="b xs"><li>Cada passo compensável tem a sua compensação, e ela também pode falhar</li><li>Depois do <b>ponto sem retorno</b> só se avança, com passos idempotentes</li><li>Agente que escreve repete a chamada: a ferramenta precisa da chave</li></ul></div>
+    </div>
+    <div style="margin-top:18px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700">Exemplo ilustrativo: da conciliação à confirmação</div>
+    <div class="sg" style="margin-top:8px">
+      <div class="sn" style="--c:var(--blue)"><span class="tg">Compensável</span><b>1 · Conciliar o crédito</b><small>se falhar depois, volta a pendente</small></div>
+      <div class="sn" style="--c:var(--rose)"><span class="tg">Ponto sem retorno</span><b>2 · Alocar no plano</b><small>a partir daqui, só se avança</small></div>
+      <div class="sn" style="--c:var(--teal)"><span class="tg">Retentável</span><b>3 · Relação analítica</b><small>retry com backoff; esgotou, reprocessa</small></div>
+      <div class="sn" style="--c:var(--teal)"><span class="tg">Retentável</span><b>4 · Confirmar (TDP0005)</b><small>idempotente pelo número do termo</small></div>
+    </div>
+    <div class="src">Fontes: Microsoft Azure Architecture Center (Saga: compensação, ponto pivô, passos retentáveis); Temporal, "Durable execution means deciding what survives failure". Onde fica o ponto sem retorno real depende do negócio.</div>
+  </div>
+</section>
+
+<!-- 25. 7.7 -->
+<section class="slide">
+  <div class="eyebrow">7.7 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Context engineering</h2>
+  <div class="body">
+    <div class="ctxbar">
+      <div style="--c:#f5a524">Instruções e papel</div>
+      <div style="--c:#5aa2ff">Ferramentas</div>
+      <div style="--c:#2dd4bf">Conhecimento sob demanda (RAG)</div>
+      <div style="--c:#ff7a8a">Estado do caso</div>
+      <div style="--c:#8aa0cc">Histórico da conversa</div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin:6px 0 14px">A janela de contexto do agente, por camada. Larguras ilustrativas.</div>
+    <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:22px;align-items:start">
+      <table class="tb2">
+        <thead><tr><th>Camada</th><th>Na portabilidade</th><th>Quem cura</th></tr></thead>
+        <tbody>
+          <tr><td>Instruções e papel</td><td>Papel e limites de cada agente, em documento de contexto versionado</td><td>Steward</td></tr>
+          <tr><td>Ferramentas</td><td>Poucas, tipadas, com erros que ensinam a corrigir</td><td>Desenvolvimento</td></tr>
+          <tr><td>Conhecimento</td><td>Regras de entrada e de saída, buscadas só quando preciso</td><td>Steward</td></tr>
+          <tr><td>Estado do caso</td><td>Status do termo, desfecho e prazos, lidos do banco pelo MCP</td><td>Código</td></tr>
+          <tr><td>Histórico</td><td>Compactado, com notas fora da janela</td><td>Runtime</td></tr>
+        </tbody>
+      </table>
+      <div class="card" style="padding:14px 16px">
+        <h3 style="font-size:17px;margin-bottom:6px">Por que curar</h3>
+        <p style="margin-bottom:8px">Contexto em excesso piora a recordação do modelo (o "context rot"). Para tarefas longas, a Anthropic descreve quatro técnicas:</p>
+        <ul class="b xs"><li><b>Compactação</b> do histórico</li><li><b>Notas estruturadas</b> fora da janela</li><li><b>Subagentes</b> com contexto limpo</li><li><b>Recuperação sob demanda</b>, por ferramentas</li></ul>
+      </div>
+    </div>
+    <div class="src">Fonte: Anthropic, "Effective context engineering for AI agents". Divisão de quem cura: proposta, a partir do papel do Steward Context Engineer.</div>
+  </div>
+</section>
+
+<!-- 26. 7.8 -->
+<section class="slide">
+  <div class="eyebrow">7.8 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Temporal: execução durável</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:500px 1fr;gap:26px;align-items:start">
+      <div>
+        <div class="tpbox" style="--c:var(--blue)"><b>Workflow</b><span>Código determinístico: ordem dos passos, decisões e tratamento de falhas. Recebe Signals e Updates de pessoas e sistemas.</span></div>
+        <div class="tparr"><span>agenda ↓</span><span>↑ resultado registrado</span></div>
+        <div class="tpbox" style="--c:var(--accent)"><b>Activities</b><span>Trabalho externo: chamadas ao LLM, ferramentas, banco e APIs. Podem repetir, então precisam de idempotência.</span></div>
+        <div class="tparr"><span>executadas por Workers, via Task Queue</span></div>
+        <div class="tpbox" style="--c:#8aa0cc"><b>Event History</b><span>Registro de cada resultado. Após uma falha, o workflow é reexecutado e reaproveita o que já concluiu.</span></div>
+      </div>
+      <ul class="b xs">
+        <li><b>Durable execution:</b> o workflow retoma sozinho após queda de worker, timeout de rede ou espera de dias por aprovação humana</li>
+        <li>O <b>workflow precisa ser determinístico</b>, porque é reexecutado; o trabalho com efeito externo fica na Activity</li>
+        <li>Se o worker cair <b>depois</b> da escrita e <b>antes</b> do registro, a Activity roda de novo: o receptor deduplica por chave de negócio</li>
+        <li>O histórico não substitui o banco: <b>o banco segue sendo o modelo de leitura do negócio</b></li>
+        <li>Padrões de design para agentes: <b>Approval, Saga, Long-Running Activity, Entity Workflow e Local Activities</b>, com integrações a Claude Agent SDK, LangGraph, OpenAI Agents SDK e outros</li>
+      </ul>
+    </div>
+    <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px">
+      <div class="rk"><b>Orquestração</b><span>Workflow como código</span></div>
+      <div class="rk"><b>Retries</b><span>Política de retry na Activity</span></div>
+      <div class="rk"><b>Compensação</b><span>Padrão Saga</span></div>
+      <div class="rk"><b>Humano no laço</b><span>Signal ou Update, com timeout</span></div>
+      <div class="rk"><b>Estado</b><span>Event History, não o banco</span></div>
+    </div>
+    <div class="src">Fontes: Temporal Docs ("Durable AI", "Approval Pattern") e blog "Durable execution means deciding what survives failure"; AWS Step Functions (alternativa: Standard exactly-once, até 1 ano, com Retry, Catch e task token). Adotar é decisão a avaliar em PoC.</div>
+  </div>
+</section>
+
+<!-- 27. SÍNTESE -->
+<section class="slide">
+  <div class="eyebrow">7 · AI Systems</div>
+  <h2 style="margin-bottom:12px">Como as peças se encaixam</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:24px;align-items:start">
+      <div class="lay">
+        <div class="ly" style="--c:var(--teal)"><b>Pessoas</b><span>Time de operações, backoffice e Steward · human-in-the-loop (7.5)</span></div>
+        <div class="ly" style="--c:var(--accent)"><b>Agentes</b><span>Extrator, triagem, analista e assistente · tool calling (7.2) e context engineering (7.7)</span></div>
+        <div class="ly" style="--c:var(--blue)"><b>Orquestração durável</b><span>Máquina de estados (7.3) · Temporal ou Step Functions (7.8) · retries e compensação (7.6)</span></div>
+        <div class="ly" style="--c:#8aa0cc"><b>Eventos</b><span>Mensagens TDP e eventos de domínio (7.4)</span></div>
+        <div class="ly" style="--c:#6f86b3"><b>Sistemas e dados</b><span>Mainframe, APIs da plataforma, banco e base de conhecimento</span></div>
+        <div class="side"><b>Em todas as camadas</b><span>Idempotência (7.6)</span><span>Trilha de auditoria</span><span>Permissões mínimas</span><span>Regra onde há regra (7.1)</span></div>
+      </div>
+      <div class="card" style="padding:16px 18px">
+        <h3 style="font-size:18px;margin-bottom:8px">Próximos passos (proposta)</h3>
+        <ul class="b xs" style="counter-reset:n">
+          <li>Modelar a <b>máquina de estados</b> da entrada, com eventos e transições</li>
+          <li>Definir a <b>chave idempotente</b> de cada mensagem e de cada ferramenta de escrita</li>
+          <li>Escolher os <b>checkpoints humanos</b> por risco</li>
+          <li>Montar o <b>catálogo de ferramentas</b> tipadas do domínio</li>
+          <li>Fazer uma <b>PoC de orquestração durável</b> em um fluxo longo, como a devolução</li>
+        </ul>
+      </div>
+    </div>
+    <div class="take" style="margin-top:18px;font-size:16.5px">O modelo decide nas etapas abertas, mas quem garante o resultado é o que está em volta dele: estado, eventos, idempotência, pessoas no ponto certo e contexto bem curado.</div>
+  </div>
+</section>
+
+<!-- 28. ENCERRAMENTO -->
+<section class="slide">
+  <div class="eyebrow">Próximos passos</div>
+  <h2>Três movimentos, alinhados às prioridades do Gartner</h2>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><h3 style="color:var(--accent)">Decisão por resultado</h3><p>Definir os casos de alta confiança em que a triagem age sozinha, com checkpoint e auditoria. O restante fica com o analista.</p></div>
+      <div class="card"><h3 style="color:var(--accent)">Governança e contexto</h3><p>Realimentar a base de conhecimento com as dúvidas recorrentes e as correções dos analistas.</p></div>
+      <div class="card"><h3 style="color:var(--accent)">Equipe que supervisiona</h3><p>Medir o nível de autonomia: % de solicitações resolvidas sem intervenção e % de respostas validadas pelo analista.</p></div>
+    </div>
+    <div class="take" style="margin-top:28px">Ganho vem de <b>redesenhar o fluxo</b> em torno da IA, com controles que deixem o agente subir de nível com segurança.</div>
+    <div class="src">Fontes: Gartner (artigo "Autonomous Business Is Coming, Powered by AI"; comunicado 18 mai 2026; alerta 25 jun 2025), McKinsey (2026), Anthropic, TechTarget, Unite.AI. Previsões do Gartner são projeções.</div>
+  </div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próximo">›</button><button id="full" aria-label="Tela cheia">⛶</button></div>
+<script>
+(function(){
+  var svg=document.getElementById('topo'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function tx(p,x,y,c,s,anc){var t=el('text',{x:x,y:y,class:c},p);if(anc)t.setAttribute('text-anchor',anc);t.textContent=s;return t;}
+  var COL={agent:'#f5a524',rule:'#5aa2ff',human:'#2dd4bf',data:'#8aa0cc'};
+  var NODES=[
+    {id:'termo',k:'data',x:0,y:76,w:160,h:56,t:'Termo recebido',s:['canais IFA/EA','TDP0001']},
+    {id:'backoffice',k:'human',x:0,y:238,w:160,h:56,t:'Backoffice',s:['aprova a correção','da devolução']},
+    {id:'ops',k:'human',x:0,y:320,w:160,h:56,t:'Time de operações',s:['valida casos','e tira dúvidas']},
+    {id:'extrator',k:'agent',x:226,y:76,w:176,h:56,t:'Agente extrator',s:['lê o termo de','portabilidade']},
+    {id:'triagem',k:'agent',x:226,y:157,w:176,h:56,t:'Agente triagem',s:['classifica o caso','e o desfecho']},
+    {id:'analista',k:'agent',x:226,y:238,w:176,h:56,t:'Agente analista',s:['consulta dados e','sugere a ação']},
+    {id:'assistente',k:'agent',x:226,y:320,w:176,h:56,t:'Agente assistente',s:['responde dúvidas','da operação']},
+    {id:'orq',k:'agent',x:492,y:76,w:140,h:300,orq:true},
+    {id:'motor',k:'rule',x:866,y:76,w:270,h:40,t:'Motor de elegibilidade',s:['regras determinísticas do pipeline']},
+    {id:'radahn',k:'data',x:866,y:128,w:270,h:40,t:'ECS Radahn · servidor MCP',s:['único caminho até os dados']},
+    {id:'aurora',k:'data',x:866,y:180,w:270,h:40,t:'Aurora PostgreSQL',s:['só as tabelas do pipeline']},
+    {id:'kb',k:'data',x:866,y:232,w:270,h:40,t:'Knowledge Base · RAG',s:['regras e manuais de portabilidade']},
+    {id:'bedrock',k:'data',x:866,y:284,w:270,h:40,t:'Bedrock · Claude',s:['modelo de linguagem']},
+    {id:'auditoria',k:'data',x:866,y:336,w:270,h:40,t:'Auditoria persistida',s:['cada passo fica registrado']},
+    {id:'steward',k:'human',x:392,y:0,w:340,h:44,t:'Steward Context Engineer',s:['cura contexto, regras e base de conhecimento']}
+  ];
+  var EDGES=[
+    {id:'eTermo',d:'M160,104 L226,104',l:'envia',lx:193,ly:96},
+    {id:'eBack',d:'M160,266 L226,266',l:'ajuste',lx:193,ly:258},
+    {id:'eConsole',d:'M160,348 L226,348',l:'console',lx:193,ly:340},
+    {id:'eExt',d:'M402,104 L492,104'},
+    {id:'eTri',d:'M402,185 L492,185'},
+    {id:'eAna',d:'M402,266 L492,266'},
+    {id:'eAss',d:'M402,348 L492,348'},
+    {id:'eMotor',d:'M632,96 L866,96',l:'regras',lx:749,ly:88},
+    {id:'eRad',d:'M632,148 L866,148',l:'MCP',lx:749,ly:140},
+    {id:'eAur',d:'M1001,168 L1001,180'},
+    {id:'eKB',d:'M632,252 L866,252',l:'RAG',lx:749,ly:244},
+    {id:'eLLM',d:'M632,304 L866,304',l:'LLM',lx:749,ly:296},
+    {id:'eAud',d:'M632,356 L866,356',l:'trilha',lx:749,ly:348},
+    {id:'eCheck',d:'M80,376 C80,412 562,412 562,376',l:'checkpoint humano',lx:321,ly:424},
+    {id:'eSteward',d:'M562,44 L562,76',l:'contexto',lx:574,ly:66,anc:'start'}
+  ];
+  var STEPS=[
+    {n:['termo','extrator'],e:['eTermo'],t:'Chega o termo de portabilidade (TDP0001), pelos canais IFA/EA, e segue para o agente extrator.'},
+    {n:['extrator','orq','bedrock'],e:['eExt','eLLM'],t:'O extrator lê o termo e devolve os campos estruturados ao orquestrador, que usa o modelo no Bedrock.'},
+    {n:['orq','triagem','motor'],e:['!eTri','eMotor'],t:'A triagem classifica o caso e o motor de regras decide o que tem regra, como elegibilidade e prazos, sempre de forma determinística.'},
+    {n:['orq','analista','radahn','aurora','kb'],e:['!eAna','eRad','eAur','eKB'],t:'O agente analista consulta os dados só pelo servidor MCP (tabelas do pipeline) e a base de conhecimento, e sugere a ação.'},
+    {n:['analista','backoffice'],e:['eBack','!eBack'],t:'Em caso de devolução, o analista aponta o campo errado e o backoffice aprova a correção e o reenvio.'},
+    {n:['orq','ops'],e:['eCheck','!eCheck'],t:'Casos de risco ou baixa confiança param no checkpoint: o time de operações valida antes de o fluxo seguir.'},
+    {n:['ops','assistente','orq','kb'],e:['eConsole','!eConsole','eAss','!eAss','eKB'],t:'Em paralelo, o assistente responde às dúvidas da operação em console, com sessão de várias interações.'},
+    {n:['orq','auditoria','steward'],e:['eAud','eSteward'],t:'Cada passo é registrado na auditoria, e o Steward cura o contexto e a base de conhecimento do squad.'}
+  ];
+  var DUR=3600, cur=0, start=0, playing=true, active=false, raf=0, packets=[];
+  var reduced=false; try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  // boundary e cabeçalhos
+  el('rect',{class:'bnd',x:212,y:56,width:440,height:380,rx:18},svg);
+  var pill=el('rect',{x:232,y:46,width:276,height:20,rx:10,fill:'#0f2347'},svg);
+  tx(svg,246,60,'bl','SQUAD AGÊNTICO · APLICAÇÃO MHL');
+  tx(svg,0,68,'hd','PESSOAS E ENTRADA');
+  tx(svg,866,68,'hd','FERRAMENTAS, DADOS E PLATAFORMA');
+  // arestas
+  var gE=el('g',{},svg), edgeEls={}, labEls={};
+  EDGES.forEach(function(d){
+    edgeEls[d.id]=el('path',{class:'ed',d:d.d},gE);
+    if(d.l){labEls[d.id]=tx(gE,d.lx,d.ly,'el',d.l,d.anc||'middle');}
+  });
+  // nós
+  var gN=el('g',{},svg), nodeEls={};
+  NODES.forEach(function(n){
+    var g=el('g',{class:'nd',style:'--c:'+COL[n.k]},gN);
+    el('rect',{class:'bx',x:n.x,y:n.y,width:n.w,height:n.h,rx:12},g);
+    if(n.orq){
+      var cx=n.x+n.w/2;
+      tx(g,cx,n.y+32,'tt','Orquestrador','middle').setAttribute('style','font-size:16px');
+      tx(g,cx,n.y+52,'ss','MHL Core Runtime','middle');
+      ['roteamento','checkpoints','aprovação humana','retomada de falhas','MCP · A2A'].forEach(function(s,i){tx(g,cx,n.y+112+i*36,'oq',s,'middle');});
+    } else if(n.h>=56){
+      tx(g,n.x+12,n.y+20,'tt',n.t);
+      tx(g,n.x+12,n.y+36,'ss',n.s[0]);
+      tx(g,n.x+12,n.y+50,'ss',n.s[1]);
+    } else {
+      var big=n.h>=44;
+      tx(g,n.x+12,n.y+(big?18:17),'tt',n.t);
+      tx(g,n.x+12,n.y+(big?35:33),'ss',n.s[0]);
+    }
+    nodeEls[n.id]=g;
+  });
+  var gP=el('g',{},svg);
+  // controles
+  var cap=document.getElementById('ttx'), stp=document.getElementById('tstp'), dots=document.getElementById('tdots'), btnPlay=document.getElementById('tplay');
+  STEPS.forEach(function(s,i){var b=document.createElement('b');b.title='Passo '+(i+1);b.onclick=function(){setStep(i)};dots.appendChild(b);});
+  function clearAll(){
+    for(var k in nodeEls) nodeEls[k].classList.remove('on');
+    for(var e in edgeEls){edgeEls[e].classList.remove('on');edgeEls[e].classList.remove('rev');}
+    for(var l in labEls) labEls[l].classList.remove('on');
+    while(gP.firstChild) gP.removeChild(gP.firstChild);
+    packets=[];
+  }
+  function setStep(i){
+    cur=((i%STEPS.length)+STEPS.length)%STEPS.length;
+    var s=STEPS[cur]; clearAll(); svg.classList.add('focus');
+    s.n.forEach(function(id){nodeEls[id].classList.add('on')});
+    var counts={};
+    s.e.forEach(function(spec){
+      var rev=spec.charAt(0)==='!', id=rev?spec.slice(1):spec, p=edgeEls[id];
+      p.classList.add('on');
+      if(rev && s.e.indexOf(id)<0) p.classList.add('rev');
+      if(labEls[id]) labEls[id].classList.add('on');
+      var occ=counts[id]||0; counts[id]=occ+1;
+      var halo=el('circle',{r:11,class:'ph'},gP), core=el('circle',{r:5,class:'pk'},gP);
+      packets.push({p:p,len:p.getTotalLength(),rev:rev,off:occ*0.5,halo:halo,core:core});
+    });
+    cap.textContent=s.t; stp.textContent='PASSO '+(cur+1)+' / '+STEPS.length;
+    [].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===cur)});
+    start=performance.now(); place(0);
+  }
+  function place(t){
+    packets.forEach(function(k){
+      var f=reduced?0.5:((t*0.6+k.off)%1); if(k.rev) f=1-f;
+      var pt=k.p.getPointAtLength(f*k.len);
+      k.core.setAttribute('cx',pt.x);k.core.setAttribute('cy',pt.y);
+      k.halo.setAttribute('cx',pt.x);k.halo.setAttribute('cy',pt.y);
+    });
+  }
+  function tick(now){
+    if(!active) return;
+    if(playing && now-start>DUR) setStep(cur+1);
+    place((now-start)/1000);
+    raf=requestAnimationFrame(tick);
+  }
+  function setPlaying(v){playing=v;btnPlay.textContent=v?'⏸':'▶';btnPlay.setAttribute('aria-label',v?'Pausar':'Reproduzir');start=performance.now()-(0);}
+  document.getElementById('tprev').onclick=function(){setStep(cur-1);this.blur()};
+  document.getElementById('tnext').onclick=function(){setStep(cur+1);this.blur()};
+  btnPlay.onclick=function(){setPlaying(!playing);this.blur()};
+  [].forEach.call(dots.children,function(b){b.addEventListener('mouseup',function(){b.blur&&b.blur()})});
+  // estado inicial estático (sem destaque), legenda do passo 1
+  cap.textContent=STEPS[0].t;
+  dots.children[0].classList.add('on');
+  svg.topo={set:setStep,pause:function(){setPlaying(false)},count:STEPS.length};
+  document.addEventListener('slidechange',function(e){
+    var s=document.querySelectorAll('.slide')[e.detail.index];
+    var on=!!(s&&s.contains(svg));
+    if(on&&!active){active=true;setPlaying(!reduced);setStep(0);raf=requestAnimationFrame(tick);}
+    else if(!on&&active){active=false;cancelAnimationFrame(raf);svg.classList.remove('focus');clearAll();}
+  });
+})();
+</script>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var total=slides.length, cur=0;
+  slides.forEach(function(s,i){
+    if(i===0) return;
+    var f=document.createElement('div'); f.className='foot';
+    f.innerHTML='<span>Autonomous Business · Previdência privada: portabilidade</span><span>'+(i+1)+' / '+total+'</span>';
+    s.appendChild(f);
+  });
+  var bar=document.createElement('div'); bar.className='bar'; stage.appendChild(bar);
+  function fit(){
+    var k=Math.min(window.innerWidth/1280, window.innerHeight/720);
+    stage.style.transform='translate(-50%,-50%) scale('+k+')';
+  }
+  function show(n){
+    cur=Math.max(0,Math.min(total-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    bar.style.width=((cur+1)/total*100)+'%';
+    document.dispatchEvent(new CustomEvent('slidechange',{detail:{index:cur}}));
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function next(){show(cur+1)} function prev(){show(cur-1)}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+    else if(e.key==='Home'){show(0)} else if(e.key==='End'){show(total-1)}
+    else if(e.key==='f'||e.key==='F'){toggleFull()}
+  });
+  function toggleFull(){
+    var d=document, el=d.documentElement;
+    try{ if(!d.fullscreenElement){el.requestFullscreen&&el.requestFullscreen()} else {d.exitFullscreen&&d.exitFullscreen()} }catch(e){}
+  }
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('full').onclick=toggleFull;
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null) return; var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50){dx<0?next():prev()} sx=null;
+  });
+  window.addEventListener('resize',fit); fit();
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
